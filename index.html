@@ -106,7 +106,7 @@
       </div>
 
       <!-- Navigation Tabs -->
-      <nav class="flex items-center bg-[#0c0e11] p-1 rounded-xl border border-slate-800 w-full sm:w-auto justify-center">
+      <nav class="flex flex-wrap items-center bg-[#0c0e11] p-1 rounded-xl border border-slate-800 w-full sm:w-auto justify-center gap-1">
         <button onclick="switchTab('builder')" id="tab-builder" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-sm">
           Bảng Trang Bị (F3)
         </button>
@@ -115,6 +115,9 @@
         </button>
         <button onclick="switchTab('guide')" id="tab-guide" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-slate-200">
           Dòng Ẩn & Bí Kíp PK
+        </button>
+        <button onclick="scrollToStatsGuide()" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-emerald-300 hover:bg-emerald-500/15 border border-transparent hover:border-emerald-500/30">
+          Giải Thích Chỉ Số ↓
         </button>
       </nav>
     </div>
@@ -332,6 +335,31 @@
       </div>
     </div>
 
+    <!-- SHARED REFERENCE SECTION: DETAILED ATTRIBUTE EXPLANATIONS & CALCULATIONS -->
+    <section id="stats-guide-section" class="wuxia-frame rounded-2xl p-5 sm:p-6 scroll-mt-20">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-slate-800/90">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">Từ Điển Thuộc Tính & Cơ Chế Tính Toán JX1</span>
+          <h3 class="font-serif text-lg sm:text-xl font-bold uppercase tracking-wide text-amber-300 mt-0.5">
+            Chú Thích Chức Năng & Cách Tính Các Dòng Tính Năng Trang Bị
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            Hiểu rõ tác dụng thực chiến và công thức tính của từng dòng chỉ số (Thời gian phục hồi, Thời gian làm chậm, Thời gian choáng, Kháng tính, Chuyển hóa sát thương...) trong Võ Lâm Truyền Kỳ (1 giây = 18 khung hình / frame).
+          </p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div id="stat-category-filters" class="flex flex-wrap gap-1.5 shrink-0">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Attribute Explanation Cards Grid -->
+      <div id="stat-explanations-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer -->
@@ -358,10 +386,10 @@
         badgeClass: 'bg-yellow-500/20 text-yellow-200 border-yellow-400/50',
         hex: '#facc15',
         hiddenOptions: [
-          'Kháng Độc (%) - đặc trưng hệ Kim',
-          'Vật công ngoại / nội (điểm)',
-          'Chính xác / Tốc độ đánh',
-          'Sinh lực / Nội lực tối đa'
+          { title: 'Kháng Độc (%)', desc: 'Giảm trực tiếp % sát thương độc mỗi nhịp từ Ngũ Độc, Đường Môn (tối đa cơ bản 75%).' },
+          { title: 'Vật công ngoại / nội (điểm)', desc: 'Cộng thẳng điểm sát thương gốc vào đòn đánh vũ khí hoặc chiêu thức.' },
+          { title: 'Chính xác / Tốc độ đánh', desc: 'Tăng tỷ lệ đánh trúng đối thủ né tránh cao và tăng tốc ra đòn ngoại công.' },
+          { title: 'Sinh lực / Nội lực tối đa', desc: 'Tăng giới hạn máu (HP) và nội lực (MP) giúp trụ giao tranh bền bỉ hơn.' }
         ],
         pkNote: 'Trang bị hệ Kim giúp tăng mạnh Kháng Độc, cực kỳ hữu ích khi đối đầu Ngũ Độc và Đường Môn.'
       },
@@ -379,10 +407,10 @@
         badgeClass: 'bg-sky-500/20 text-sky-200 border-sky-400/50',
         hex: '#38bdf8',
         hiddenOptions: [
-          'Kháng Lôi (%) - chống choáng Võ Đang/Côn Lôn',
-          'Băng sát nội / ngoại công',
-          'Thời gian làm chậm (-%)',
-          'Nội lực tối đa / Phục hồi nội lực'
+          { title: 'Kháng Lôi (%)', desc: 'Giảm % sát thương Lôi sát nhận vào từ Võ Đang, Côn Lôn (tối đa cơ bản 75%).' },
+          { title: 'Băng sát nội / ngoại công', desc: 'Cộng sát thương băng kèm hiệu ứng làm chậm tốc đánh & tốc chạy mục tiêu.' },
+          { title: 'Thời gian làm chậm (-%)', desc: 'Rút ngắn thời gian bị đóng băng (xanh người) khi trúng Băng sát; cộng dồn nhiều món.' },
+          { title: 'Nội lực tối đa / Phục hồi nội lực', desc: 'Tăng tổng bình nội lực và tự hồi nội lực đều đặn mỗi 0.5 giây.' }
         ],
         pkNote: 'Trang bị hệ Thủy chuyên trị Kháng Lôi, giúp khắc phục điểm yếu bị hệ Thổ (Võ Đang, Côn Lôn) làm choáng.'
       },
@@ -400,10 +428,10 @@
         badgeClass: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50',
         hex: '#22c55e',
         hiddenOptions: [
-          'Kháng Hỏa (%) - chống Cái Bang/Thiên Nhẫn',
-          'Độc sát nội / ngoại công',
-          'Thời gian trúng độc (-%)',
-          'Sinh lực tối đa'
+          { title: 'Kháng Hỏa (%)', desc: 'Giảm % sát thương lửa dồn dập từ Cái Bang, Thiên Nhẫn (tối đa cơ bản 75%).' },
+          { title: 'Độc sát nội / ngoại công', desc: 'Rút máu mục tiêu liên tục mỗi 0.5 giây và cộng dồn nhiều tầng sát thương độc.' },
+          { title: 'Thời gian trúng độc (-%)', desc: 'Rút ngắn tổng thời gian bị rút máu âm ỉ khi dính độc của Ngũ Độc, Đường Môn.' },
+          { title: 'Chuyển hóa sát thương thành nội lực (%)', desc: 'Hồi lại nội lực cho bản thân dựa trên % lượng máu vừa bị mất khi trúng đòn.' }
         ],
         pkNote: 'Trang bị hệ Mộc chuyên trị Kháng Hỏa, lá chắn sống còn trước sát thương rồng Cái Bang và lửa Thiên Nhẫn.'
       },
@@ -421,10 +449,10 @@
         badgeClass: 'bg-orange-500/20 text-orange-200 border-orange-400/50',
         hex: '#f97316',
         hiddenOptions: [
-          'Kháng Băng (%) - chống Nga Mi/Thúy Yên',
-          'Hỏa sát nội / ngoại công',
-          'Phục hồi sinh lực mỗi nửa giây',
-          'Thời gian làm chậm (-%)'
+          { title: 'Kháng Băng (%)', desc: 'Giảm % sát thương băng nhận vào từ Nga Mi, Thúy Yên (tối đa cơ bản 75%).' },
+          { title: 'Hỏa sát nội / ngoại công', desc: 'Cộng trực tiếp điểm sát thương hệ Hỏa vào đòn đánh hoặc kỹ năng.' },
+          { title: 'Phục hồi sinh lực mỗi nửa giây', desc: 'Tự động hồi máu mỗi 0.5 giây (1 giây hồi gấp đôi con số hiển thị trên đồ).' },
+          { title: 'Thời gian làm chậm (-%)', desc: 'Rút ngắn thời gian bị đóng băng (phối cùng đồ Thủy để đạt mốc -80% đến -100%+).' }
         ],
         pkNote: 'Trang bị hệ Hỏa thường mang Kháng Băng và Phục hồi sinh lực, giúp thoát khỏi hiệu ứng đóng băng của hệ Thủy.'
       },
@@ -442,10 +470,10 @@
         badgeClass: 'bg-amber-600/20 text-amber-200 border-amber-500/50',
         hex: '#d97706',
         hiddenOptions: [
-          'Phòng thủ vật lý (%) - Kháng Vật Lý',
-          'Lôi sát nội / ngoại công',
-          'Thời gian choáng (-%)',
-          'Tốc độ di chuyển / Nội lực'
+          { title: 'Phòng thủ vật lý (%) - PTVL', desc: 'Giảm % sát thương vật lý từ Thiếu Lâm, Thiên Vương, Đường Môn... (tối đa cơ bản 75%).' },
+          { title: 'Lôi sát nội / ngoại công', desc: 'Cộng điểm sát thương lôi kèm xác suất làm mục tiêu bị choáng.' },
+          { title: 'Thời gian choáng (-%)', desc: 'Rút ngắn thời gian bị đứng im không thể thao tác khi trúng Lôi sát.' },
+          { title: 'Tốc độ di chuyển / Nội lực', desc: 'Tăng tốc chạy giữ vị trí (ở Giày) và bổ sung bình nội lực.' }
         ],
         pkNote: 'Trang bị hệ Thổ mang Phòng Thủ Vật Lý (PTVL) và Giảm thời gian choáng, cực tốt khi đánh với Thiếu Lâm/Thiên Vương.'
       }
@@ -484,6 +512,7 @@
         side: 'left',
         activators: ['character', 'amulet', 'pendant'],
         activates: ['helm', 'ringTop'],
+        mainStatNote: 'Dòng hiện giá trị: Tốc độ đánh ngoại công (tối đa +30%), Sát thương vật lý (%/điểm), Hút sinh/nội lực (%), Băng/Độc sát ngoại công.',
         icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M14.5 4.5l5 5m-1.5-6.5l3 3-11 11-4 1 1-4 11-11zM6 15l3 3"/>`
       },
       {
@@ -494,6 +523,7 @@
         side: 'right',
         activators: ['character', 'amulet', 'pendant'],
         activates: ['helm', 'ringTop'],
+        mainStatNote: 'Dòng hiện giá trị nhất: Thời gian phục hồi (-10 đến -40) ở ngay Dòng 1 giúp chống bị giật/khựng người khi trúng đòn liên tục.',
         icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M8 4l4 2 4-2 4 3-2 4-2-1v10H8V10l-2 1-2-4 4-3z"/>`
       },
       {
@@ -504,6 +534,7 @@
         side: 'left',
         activators: ['weapon', 'armor'],
         activates: ['belt', 'ringBot'],
+        mainStatNote: 'Dòng hiện: Sinh lực / Nội lực tối đa, Né tránh — vị trí quan trọng để lấy Kháng cao hoặc Giảm làm chậm / Giảm choáng ở dòng ẩn.',
         icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M5 15a7 7 0 0114 0v2H5v-2zm7-10v3m-8 9h16"/>`
       },
       {
@@ -514,6 +545,7 @@
         side: 'right',
         activators: ['weapon', 'armor'],
         activates: ['belt', 'ringBot'],
+        mainStatNote: 'Nhẫn xuất hiện đủ 5 ngũ hành mọi cấp nên rất dễ săn dòng Kháng tối đa, Giảm làm chậm, Giảm choáng hoặc Chuyển hóa sát thương.',
         icon: `<circle cx="12" cy="14" r="5" stroke-width="1.7"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9.5 9.5L12 6l2.5 3.5"/>`
       },
       {
@@ -524,6 +556,7 @@
         side: 'left',
         activators: ['helm', 'ringTop'],
         activates: ['boots', 'bracers'],
+        mainStatNote: 'Dòng hiện: Sinh lực / Nội lực tối đa — mắt xích giữ mạch tương sinh từ Nón & Nhẫn trên truyền xuống Giày & Bao tay.',
         icon: `<rect x="3" y="9" width="18" height="6" rx="2" stroke-width="1.7"/><rect x="9.5" y="8" width="5" height="8" rx="1" stroke-width="1.7"/>`
       },
       {
@@ -534,6 +567,7 @@
         side: 'right',
         activators: ['helm', 'ringTop'],
         activates: ['boots', 'bracers'],
+        mainStatNote: 'Đi cặp cùng Đai Lưng để kích đủ dòng ẩn thứ 3 (Dòng 6) cho bộ đôi Giày & Bao Tay kế tiếp.',
         icon: `<circle cx="12" cy="14" r="5" stroke-width="1.7"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M10 9l2-3 2 3"/>`
       },
       {
@@ -544,6 +578,7 @@
         side: 'left',
         activators: ['belt', 'ringBot'],
         activates: ['amulet', 'pendant'],
+        mainStatNote: 'Dòng hiện bắt buộc: Tốc độ di chuyển (+10% đến +40%) ở Dòng 1 quyết định khả năng giữ vị trí, truy đuổi và né chiêu.',
         icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M7 4h5v8l5 2v4H6V6a2 2 0 011-2z"/>`
       },
       {
@@ -554,6 +589,7 @@
         side: 'right',
         activators: ['belt', 'ringBot'],
         activates: ['amulet', 'pendant'],
+        mainStatNote: 'Dòng hiện: Sinh lực / Nội lực, Né tránh — phối cùng Giày để mở khóa toàn bộ dòng ẩn trên Dây Chuyền & Ngọc Bội.',
         icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M7 5h10l-1 14H8L7 5zm2 4h6m-6 5h6"/>`
       },
       {
@@ -564,6 +600,7 @@
         side: 'left',
         activators: ['boots', 'bracers'],
         activates: ['weapon', 'armor'],
+        mainStatNote: 'Dòng hiện đặc biệt: Có cơ hội xuất hiện dòng Kháng tất cả (%) (tăng đồng thời cả 5 loại kháng!) cực kỳ đắt giá.',
         icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M7 4c0 5 2.5 9 5 9s5-4 5-9"/><polygon points="12 13 15 17 12 21 9 17" stroke-width="1.7"/>`
       },
       {
@@ -574,7 +611,99 @@
         side: 'right',
         activators: ['boots', 'bracers'],
         activates: ['weapon', 'armor'],
+        mainStatNote: 'Nam đeo Ngọc Bội, Nữ đeo Hương Nang — cùng hệ bản mệnh nhân vật để khép kín vòng tròn kích dòng 6 cho Vũ Khí & Áo.',
         icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M12 3v4"/><circle cx="12" cy="13" r="6" stroke-width="1.7"/><path stroke-linecap="round" stroke-width="1.7" d="M12 19v3"/>`
+      }
+    ];
+
+    // Detailed Attribute Mechanics & Calculation Dictionary (JX1 Standard: 18 frames = 1s)
+    const STAT_CATEGORIES = [
+      { id: 'all', label: 'Tất cả chỉ số' },
+      { id: 'cc', label: 'Hiệu ứng & Thời gian (TGPH, Chậm, Choáng, Độc)' },
+      { id: 'def', label: 'Kháng tính & Phòng thủ' },
+      { id: 'atk', label: 'Tấn công, Tốc độ & Hồi phục' }
+    ];
+
+    const STAT_DICTIONARY = [
+      {
+        id: 'tgph',
+        category: 'cc',
+        name: 'Thời gian phục hồi (- điểm)',
+        where: 'Dòng Hiện 1 của Áo (-10 đến -40) + Kỹ năng môn phái',
+        badgeColor: 'bg-amber-500/20 text-amber-200 border-amber-500/40',
+        role: 'Giảm thời gian nhân vật bị "khựng" (giật người / mất điều khiển ngắn) mỗi khi trúng sát thương. Nếu TGPH thấp, khi bị đánh hội đồng hoặc dính chiêu nhiều tia (như Mưa Tên, Rồng, Bão Vũ), nhân vật sẽ đứng giật liên tục không thể tung chiêu, bơm máu hay khinh công.',
+        formula: 'Game chạy ở tốc độ 18 khung hình/giây (frame) và tính giảm số frame bị khựng theo CÁC MỐC NGẮT QUÃNG (cộng dồn Áo + Kỹ năng): mốc 0 → 8 → 20 → 32 → 46 → 63 → 86 → 120.',
+        example: 'Mặc Áo có "Thời gian phục hồi -40" giúp vượt mốc 32 (rút ngắn rõ rệt số frame bị giật). Nếu chỉ mặc Áo -30 thì chưa chạm mốc 32 nên hiệu quả thực tế chỉ tính ở mốc 20!'
+      },
+      {
+        id: 'tglc',
+        category: 'cc',
+        name: 'Thời gian làm chậm (-%)',
+        where: 'Dòng Ẩn đồ Hệ Thủy & Hệ Hỏa (Nón, Áo, Giày, Nhẫn, Bội...)',
+        badgeColor: 'bg-sky-500/20 text-sky-200 border-sky-400/40',
+        role: 'Rút ngắn THỜI GIAN TỒN TẠI của trạng thái đóng băng (bị xanh người, giảm mạnh tốc đánh & tốc chạy) khi trúng Băng sát từ Nga Mi, Thúy Yên hoặc vũ khí ngoại công có điểm Băng sát. Lưu ý: dòng này cắt ngắn thời gian bị băng chứ không giảm độ chậm trong lúc đang băng.',
+        formula: 'Thời gian bị chậm thực tế = Thời gian băng gốc × (100% − Tổng % Giảm làm chậm). Cộng dồn tất cả các món đã sáng dòng ẩn và kỹ năng hỗ trợ.',
+        example: 'Chiêu Băng sát gây chậm gốc 3 giây. Khi bạn phối đồ đạt tổng "Thời gian làm chậm -80%", bạn chỉ bị xanh người trong 3 × (100% − 80%) = 0.6 giây rồi thoát băng ngay. Khi PK thường hướng tới mốc -80% đến -120% (để trừ hao bùa tăng làm chậm của Thúy Yên).'
+      },
+      {
+        id: 'tgc',
+        category: 'cc',
+        name: 'Thời gian choáng (-%)',
+        where: 'Dòng Ẩn đặc trưng của đồ Hệ Thổ',
+        badgeColor: 'bg-yellow-600/20 text-amber-200 border-amber-500/40',
+        role: 'Rút ngắn thời gian nhân vật bị Choáng (đứng đơ hoàn toàn, không thể di chuyển, xuất chiêu hay bấm bình máu) khi trúng đòn Lôi sát từ Võ Đang, Côn Lôn, Thiên Vương Chùy...',
+        formula: 'Thời gian choáng thực tế = Thời gian choáng gốc × (100% − Tổng % Giảm thời gian choáng). Cộng dồn từ các món đồ Hệ Thổ đã kích hoạt dòng ẩn.',
+        example: 'Đòn Lôi sát gây choáng gốc 2 giây. Nếu mặc 2 món đồ Thổ kích ẩn có tổng "-80% Thời gian choáng", bạn chỉ khựng lại 2 × 20% = 0.4 giây, kịp thời bơm máu tránh bị dồn sát thương chết.'
+      },
+      {
+        id: 'tgtd',
+        category: 'cc',
+        name: 'Thời gian trúng độc (-%)',
+        where: 'Dòng Ẩn đặc trưng của đồ Hệ Mộc',
+        badgeColor: 'bg-emerald-500/20 text-emerald-200 border-emerald-500/40',
+        role: 'Rút ngắn tổng thời gian hiệu lực của độc tố (Ngũ Độc, Đường Môn). Vì độc sát trong JX1 nhảy máu liên tục mỗi 0.5 giây và cộng dồn nhiều tầng, giảm thời gian trúng độc giúp cắt nhanh các nhịp rút máu về sau.',
+        formula: 'Thời gian độc thực tế = Thời gian độc gốc × (100% − Tổng % Giảm trúng độc). Nên kết hợp cùng Kháng Độc (%) để vừa giảm sát thương mỗi nhịp, vừa giảm tổng số nhịp nhảy độc.',
+        example: 'Trúng bùa độc kéo dài 10 giây (20 nhịp rút máu). Nếu có "-60% Thời gian trúng độc", độc tự tắt sau 4 giây (chỉ còn 8 nhịp), giảm hơn một nửa tổng lượng máu bị rút.'
+      },
+      {
+        id: 'res',
+        category: 'def',
+        name: 'Kháng tính 5 Hệ & Phòng thủ vật lý (%)',
+        where: 'PTVL (Thổ), Kháng Độc (Kim), Kháng Lôi (Thủy), Kháng Hỏa (Mộc), Kháng Băng (Hỏa), Kháng Tất Cả (Dây chuyền)',
+        badgeColor: 'bg-purple-500/20 text-purple-200 border-purple-500/40',
+        role: 'Giảm trực tiếp % sát thương nhận vào theo đúng hệ sát thương của đối thủ. Trần kháng mặc định là 75% (có thể vượt lên 80%–95% nhờ kỹ năng đặc thù hoặc trang bị Hoàng Kim).',
+        formula: 'Sát thương thực nhận = Sát thương gốc × (100% − % Kháng hiện tại). Nếu bị bùa âm kháng (Ngũ Độc, Thiên Nhẫn, Côn Lôn), sát thương nhận vào sẽ bị nhân thêm tương ứng.',
+        example: 'Tăng Kháng Hỏa từ 50% lên 75% giúp sát thương nhận vào giảm từ 50% xuống chỉ còn 25% — nghĩa là nhân vật TRÂU HƠN GẤP ĐÔI (giảm 50% máu mất) chứ không phải chỉ khỏe thêm 25%!'
+      },
+      {
+        id: 'chuyenhoa',
+        category: 'def',
+        name: 'Chuyển hóa sát thương thành nội lực (%)',
+        where: 'Dòng Ẩn giá trị cao trên đồ Hệ Mộc / Nhẫn / Áo / Đai / Hộ uyển...',
+        badgeColor: 'bg-cyan-500/20 text-cyan-200 border-cyan-500/40',
+        role: 'Khi bạn bị đánh mất máu, hệ thống tự động hồi lại Nội lực (Mana) cho bạn dựa trên lượng máu vừa mất. Lưu ý quan trọng: dòng này KHÔNG giảm sát thương máu nhận vào và KHÔNG hút mana của đối phương.',
+        formula: 'Nội lực được hồi = Lượng máu vừa bị mất × (% Chuyển hóa sát thương thành nội lực).',
+        example: 'Mặc đồ có tổng "15% Chuyển hóa sát thương thành nội lực", khi bị đánh mất 1.000 máu bạn lập tức được cộng 150 nội lực — giúp không bao giờ hết mana khi PK và là chỉ số sống còn cho Võ Đang Khí (dùng nội lực đỡ đòn qua Tọa Vọng Vô Ngã).'
+      },
+      {
+        id: 'speed',
+        category: 'atk',
+        name: 'Tốc độ đánh (%) & Tốc độ di chuyển (%)',
+        where: 'Tốc đánh: Dòng Hiện Vũ khí (tối đa +30%) • Tốc chạy: Dòng Hiện Giày (tối đa +40%)',
+        badgeColor: 'bg-orange-500/20 text-orange-200 border-orange-500/40',
+        role: 'Tốc độ đánh giúp rút ngắn số khung hình giữa 2 lần tung chiêu (lưu ý: dòng Tốc độ đánh trên vũ khí xanh/tím chỉ tác dụng cho chiêu NGOẠI CÔNG; phái Nội công cần tốc đánh từ trấn phái hoặc đồ Hoàng Kim). Tốc độ di chuyển giúp chạy chỗ, giữ cự ly và né chiêu.',
+        formula: 'Số khung hình mỗi đòn = Làm tròn xuống [ 18 ÷ (1 + Tổng % Tốc độ đánh / 100) ]. Vì làm tròn theo frame nguyên nên chỉ khi vượt đúng mốc % nhất định chiêu mới nhanh thêm 1 nấc.',
+        example: 'Từ 0% tốc đánh (18 frame = 1 đòn/giây), khi cộng trấn phái + vũ khí đạt mốc 51% tốc đánh → 18 ÷ 1.51 = 11 frame/đòn (~1.63 đòn/giây, xuất chiêu dồn dập hơn hẳn).'
+      },
+      {
+        id: 'regen',
+        category: 'atk',
+        name: 'Hút Sinh/Nội lực (%) & Phục hồi mỗi nửa giây',
+        where: 'Hút máu/mana: Vũ khí ngoại công • Phục hồi mỗi 0.5s: Đồ Hệ Hỏa / Thủy / Đai / Bội',
+        badgeColor: 'bg-rose-500/20 text-rose-200 border-rose-500/40',
+        role: 'Hút sinh lực / Hút nội lực (%) chuyển trực tiếp sát thương VẬT LÝ gây lên quái/người thành máu và mana (siêu lợi khi luyện công không tốn bình thuốc cho phái ngoại công). Phục hồi mỗi nửa giây giúp tự hồi máu/mana liên tục theo thời gian.',
+        formula: '• Máu/Mana hút được = Sát thương vật lý gây ra × (% Hút).\n• Hồi phục mỗi giây = Chỉ số "mỗi nửa giây" × 2 nhịp.',
+        example: 'Có tổng "+25 Phục hồi sinh lực mỗi nửa giây" nghĩa là mỗi 1 giây nhân vật tự động hồi 50 máu liên tục, hỗ trợ rất tốt khi chạy cắt giao tranh chờ hồi bình máu.'
       }
     ];
 
@@ -587,6 +716,7 @@
       charElement: 'thuy',
       mode: 'optimal', // 'optimal' | 'sandbox'
       selectedSlotId: 'weapon',
+      selectedStatCategory: 'all',
       equippedElements: {} // map of slotId -> elementId
     };
 
@@ -683,6 +813,7 @@
       renderWuXingDiagram();
       renderMatrixTable();
       renderElementTraitsGuide();
+      renderStatDictionary();
     }
 
     function renderElementQuickButtons() {
@@ -965,12 +1096,27 @@
             </p>
           </div>
 
-          <div class="p-3 rounded-xl bg-[#101318] border border-slate-800/90">
-            <div class="font-semibold text-amber-300 mb-1.5">
-              3. Thuộc tính ẩn tiêu biểu trên đồ ${elObj.name}:
+          <div class="p-3 rounded-xl bg-[#101318] border border-slate-800/90 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-semibold text-amber-300">
+                3. Chú thích dòng thuộc tính trên ${slot.name} (${elObj.short}):
+              </div>
+              <button onclick="scrollToStatsGuide()" class="text-[11px] text-emerald-400 hover:text-emerald-300 underline underline-offset-2 shrink-0">
+                Xem cách tính ↓
+              </button>
             </div>
-            <ul class="space-y-1 text-slate-300 list-disc list-inside">
-              ${elObj.hiddenOptions.map(opt => `<li>${opt}</li>`).join('')}
+            ${slot.mainStatNote ? `
+              <div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/25 text-[11px] text-amber-200/95 leading-relaxed">
+                ${slot.mainStatNote}
+              </div>
+            ` : ''}
+            <ul class="space-y-2 text-slate-300">
+              ${elObj.hiddenOptions.map(opt => `
+                <li class="p-2 rounded-lg bg-[#151921] border border-slate-800/80">
+                  <div class="font-semibold ${elObj.textColor}">${opt.title}</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">${opt.desc}</div>
+                </li>
+              `).join('')}
             </ul>
           </div>
         </div>
@@ -1123,12 +1269,12 @@
               <p class="text-xs text-slate-400 mb-3">
                 Được kích hoạt bởi đồ <strong class="${ELEMENTS[el.generatedBy].textColor}">${ELEMENTS[el.generatedBy].name}</strong>.
               </p>
-              <div class="text-xs font-semibold text-slate-200 mb-1.5">Dòng ẩn đặc trưng:</div>
-              <ul class="space-y-1.5 text-xs text-slate-300">
+              <div class="text-xs font-semibold text-slate-200 mb-2">Dòng ẩn đặc trưng & chức năng:</div>
+              <ul class="space-y-2 text-xs text-slate-300">
                 ${el.hiddenOptions.map(o => `
-                  <li class="flex items-start gap-1.5">
-                    <span class="${el.textColor} mt-0.5">•</span>
-                    <span>${o}</span>
+                  <li class="p-2 rounded-lg bg-[#171b22] border border-slate-800/80">
+                    <div class="font-semibold ${el.textColor}">${o.title}</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">${o.desc}</div>
                   </li>
                 `).join('')}
               </ul>
@@ -1139,6 +1285,69 @@
           </div>
         `;
       }).join('');
+    }
+
+    function renderStatDictionary() {
+      const filterContainer = document.getElementById('stat-category-filters');
+      const gridContainer = document.getElementById('stat-explanations-grid');
+      if (!filterContainer || !gridContainer) return;
+
+      filterContainer.innerHTML = STAT_CATEGORIES.map(cat => {
+        const isActive = state.selectedStatCategory === cat.id;
+        return `
+          <button onclick="selectStatCategory('${cat.id}')"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all
+            ${isActive
+              ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 shadow-sm'
+              : 'bg-[#12151a] text-slate-400 border-slate-800 hover:border-slate-700 hover:text-slate-200'}">
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+
+      const filteredStats = state.selectedStatCategory === 'all'
+        ? STAT_DICTIONARY
+        : STAT_DICTIONARY.filter(item => item.category === state.selectedStatCategory);
+
+      gridContainer.innerHTML = filteredStats.map(item => `
+        <div class="rounded-xl bg-[#12151a] border border-slate-800/90 hover:border-amber-500/30 transition-colors p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2 pb-2.5 border-b border-slate-800/80">
+              <div>
+                <h4 class="font-bold text-sm sm:text-base text-amber-300">${item.name}</h4>
+                <p class="text-[11px] text-slate-400 mt-0.5">Xuất hiện: <span class="text-slate-300">${item.where}</span></p>
+              </div>
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded border ${item.badgeColor} shrink-0">
+                Chuẩn JX1
+              </span>
+            </div>
+
+            <div class="text-xs text-slate-300 leading-relaxed">
+              <strong class="text-white">• Chức năng:</strong> ${item.role}
+            </div>
+
+            <div class="p-2.5 rounded-lg bg-[#0d1014] border border-slate-800 text-xs text-sky-200/95 leading-relaxed whitespace-pre-line">
+              <strong class="text-sky-400">⚙ Cách tính:</strong> ${item.formula}
+            </div>
+          </div>
+
+          <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-200/95 leading-relaxed">
+            <strong class="text-emerald-300">💡 Ví dụ thực chiến:</strong> ${item.example}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectStatCategory(catId) {
+      state.selectedStatCategory = catId;
+      renderStatDictionary();
+    }
+
+    function scrollToStatsGuide() {
+      const section = document.getElementById('stats-guide-section');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
     // ==========================================
